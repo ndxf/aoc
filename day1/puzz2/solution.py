@@ -11,18 +11,10 @@ with open("input.txt", "r") as f:
         argum = int(word[1:])
 
         if action == "L":
-            if start < argum:
-                pass
-            elif start == argum:
-                password += 1
-            else:
-                password += (argum +100) // 100
-            start = (start - int(argum)) % 100
+            password += (start) // 100 - (start - argum) // 100
         elif action == "R":
-            if start + argum < 100:
-                pass
-            else:
-                password += (argum + 100) // 100
-            start = (start + int(argum)) % 100
- 
+            password += (start + argum - 1) // 100 - (start - 1) // 100
+
+        start = (start + (argum if action == "R" else -argum)) % 100
+
 print(password)
