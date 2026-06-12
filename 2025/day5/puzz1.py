@@ -1,4 +1,4 @@
-with open("input.txt") as f:
+with open("input1.txt") as f:
     sections = f.read().strip().split("\n\n")
 
 ranges = [tuple(map(int, line.split("-"))) for line in sections[0].splitlines()]
